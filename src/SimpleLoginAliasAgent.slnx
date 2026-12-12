@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="SimpleLoginAliasAgent.ApiClient/SimpleLoginAliasAgent.ApiClient.csproj" />
+  <Project Path="SimpleLoginAliasAgent.Application/SimpleLoginAliasAgent.Application.csproj" />
   <Project Path="SimpleLoginAliasAgent.Worker/SimpleLoginAliasAgent.Worker.csproj" />
 </Solution>
