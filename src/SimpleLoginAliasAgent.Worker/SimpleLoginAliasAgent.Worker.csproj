@@ -10,4 +10,10 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.1" />
   </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SimpleLoginAliasAgent.ApiClient\SimpleLoginAliasAgent.ApiClient.csproj" />
+    <ProjectReference Include="..\SimpleLoginAliasAgent.Application\SimpleLoginAliasAgent.Application.csproj" />
+    <ProjectReference Include="..\SimpleLoginAliasAgent.Persistence\SimpleLoginAliasAgent.Persistence.csproj" />
+  </ItemGroup>
 </Project>

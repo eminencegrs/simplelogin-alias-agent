@@ -1,16 +1,34 @@
+using Microsoft.Extensions.Options;
+using SimpleLoginAliasAgent.Application.Aliases;
+using SimpleLoginAliasAgent.Worker.Configuration;
+
 namespace SimpleLoginAliasAgent.Worker;
 
-public class Worker(ILogger<Worker> logger) : BackgroundService
+public sealed class Worker(
+    RefreshAliasesService refreshService,
+    IOptions<RefreshOptions> options,
+    ILogger<Worker> logger) : BackgroundService
 {
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
-        while (!stoppingToken.IsCancellationRequested)
+        using var timer = new PeriodicTimer(options.Value.Interval);
+
+        do
         {
-            if (logger.IsEnabled(LogLevel.Information))
+            try
             {
-                logger.LogInformation("Worker running at: {time}", DateTimeOffset.Now);
+                await refreshService.RefreshAsync(stoppingToken);
+                logger.LogInformation("Alias refresh completed.");
             }
-            await Task.Delay(1000, stoppingToken);
+            catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
+            {
+                break;
+            }
+            catch (Exception ex)
+            {
+                logger.LogError(ex, "Alias refresh failed.");
+            }
         }
+        while (await timer.WaitForNextTickAsync(stoppingToken));
     }
 }
