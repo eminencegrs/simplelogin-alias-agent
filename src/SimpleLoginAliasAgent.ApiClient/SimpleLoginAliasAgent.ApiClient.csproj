@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\SimpleLoginAliasAgent.Application\SimpleLoginAliasAgent.Application.csproj" />
+    <PackageReference Include="Refit.HttpClientFactory" Version="18.2.1" />
   </ItemGroup>
 
   <PropertyGroup>

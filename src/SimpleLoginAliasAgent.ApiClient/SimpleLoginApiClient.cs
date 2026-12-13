@@ -1,14 +1,12 @@
-using Microsoft.Extensions.Logging;
-using SimpleLoginAliasAgent.Application.Aliases;
+using SimpleLoginAliasAgent.ApiClient.Models;
+using Refit;
 
 namespace SimpleLoginAliasAgent.ApiClient;
 
-public class SimpleLoginApiClient(ILogger<SimpleLoginApiClient> logger) : ISimpleLoginApiClient
+public interface ISimpleLoginApiClient
 {
-    public async Task<IReadOnlyList<Alias>> GetAliasesAsync(CancellationToken cancellationToken)
-    {
-        logger.LogDebug("Fetching aliases from SimpleLogin API...");
-
-        return await Task.FromResult(Enumerable.Empty<Alias>().ToList());
-    }
+    [Get("/api/v2/aliases")]
+    Task<GetAliasesResponse> GetAliasesAsync(
+        [AliasAs("page_id")] int pageId,
+        CancellationToken cancellationToken = default);
 }

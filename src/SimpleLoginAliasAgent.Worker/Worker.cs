@@ -22,6 +22,7 @@ public sealed class Worker(
             }
             catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
             {
+                logger.LogInformation("Alias refresh canceled.");
                 break;
             }
             catch (Exception ex)

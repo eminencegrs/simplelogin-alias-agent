@@ -1,12 +1,13 @@
 namespace SimpleLoginAliasAgent.Application.Aliases;
 
 public sealed class RefreshAliasesService(
-    ISimpleLoginApiClient client,
+    IAliasesService aliasService,
     IAliasRepository repository)
 {
-    public async Task RefreshAsync(CancellationToken cancellationToken)
+    public async Task RefreshAsync(
+        CancellationToken cancellationToken = default)
     {
-        var aliases = await client.GetAliasesAsync(cancellationToken);
+        var aliases = await aliasService.GetAllAliasesAsync(cancellationToken);
         await repository.ReplaceAllAsync(aliases, cancellationToken);
     }
 }

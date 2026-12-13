@@ -6,6 +6,8 @@ using SimpleLoginAliasAgent.Worker.Configuration;
 
 var builder = Host.CreateApplicationBuilder(args);
 
+var apiKey = await MacKeychainApiKeyProvider.GetApiKeyAsync();
+
 builder.Services
     .AddOptions<RefreshOptions>()
     .Bind(builder.Configuration.GetSection("Refresh"))
@@ -15,7 +17,8 @@ builder.Services
 builder.Services.AddHostedService<Worker>();
 
 builder.Services.AddSingleton<RefreshAliasesService>();
-builder.Services.AddSingleton<ISimpleLoginApiClient, SimpleLoginApiClient>();
+builder.Services.AddSingleton<IAliasesService, AliasesService>();
 builder.Services.AddSingleton<IAliasRepository, AliasRepository>();
+builder.Services.AddSimpleLoginApiClient(builder.Configuration, apiKey);
 
 await builder.Build().RunAsync();
